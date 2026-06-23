@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { CheckCircle, Sprout, ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const AiFeatureSection = () => {
     return (
@@ -50,11 +51,13 @@ const AiFeatureSection = () => {
 
                         {/* CTA Button */}
                         <div>
-                            <Button className="rounded-full bg-neutral-900 text-white hover:bg-neutral-800 p-4 text-base h-auto group">
-                                Start growing with us
-                                <div className="ml-2 bg-white rounded-full p-1 group-hover:bg-neutral-200 transition-colors">
-                                    <ArrowUpRight className="h-3 w-3 text-neutral-900" />
-                                </div>
+                            <Button asChild className="rounded-full bg-neutral-900 text-white hover:bg-neutral-800 p-4 text-base h-auto group">
+                                <Link to="/contact">
+                                    Start growing with us
+                                    <div className="ml-2 bg-white rounded-full p-1 group-hover:bg-neutral-200 transition-colors">
+                                        <ArrowUpRight className="h-3 w-3 text-neutral-900" />
+                                    </div>
+                                </Link>
                             </Button>
                         </div>
                     </div>

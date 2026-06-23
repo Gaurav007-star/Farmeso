@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { Button } from "@/components/ui/button"
 import { ArrowUpRight } from 'lucide-react'
 import { cn } from "@/lib/utils"
+import { Link } from 'react-router-dom'
 
 const slides = [
     {
@@ -44,8 +45,8 @@ const HeroSection = () => {
                     )}
                     style={{ backgroundImage: `url("${slide.image}")` }}
                 >
-                    <div className="absolute inset-0 bg-black/40" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-transparent via-black/20 to-black/80" />
+                    <div className="absolute inset-0 bg-black/60" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-transparent via-black/40 to-black/90" />
                 </div>
             ))}
 
@@ -64,11 +65,13 @@ const HeroSection = () => {
                     </p>
 
                     <div className="flex items-center gap-6 pt-8">
-                        <Button className="h-14 pl-8 pr-2 rounded-full bg-white text-black hover:bg-neutral-200 text-lg border-none">
-                            Start growing with us
-                            <span className="ml-4 bg-black text-white rounded-full w-10 h-10 flex items-center justify-center">
-                                <ArrowUpRight className="h-5 w-5" />
-                            </span>
+                        <Button asChild className="h-14 pl-8 pr-2 rounded-full bg-white text-black hover:bg-neutral-200 text-lg border-none">
+                            <Link to="/contact">
+                                Start growing with us
+                                <span className="ml-4 bg-black text-white rounded-full w-10 h-10 flex items-center justify-center">
+                                    <ArrowUpRight className="h-5 w-5" />
+                                </span>
+                            </Link>
                         </Button>
                     </div>
                 </div>

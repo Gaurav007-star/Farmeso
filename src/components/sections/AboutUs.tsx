@@ -44,7 +44,7 @@ const AboutUs = () => {
                     <div className="bg-dark rounded-3xl p-4 flex flex-col justify-between h-[300px] group transition-all duration-300">
                         <div className="flex justify-between items-start">
                             <span className="text-4xl font-medium text-white tracking-tight">10+</span>
-                            <div className="bg-black text-white w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-[rgb(var(--color-brand-yellow))] group-hover:text-black transition-colors duration-300">
+                            <div className="bg-black text-white w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-brand-orange group-hover:text-black transition-colors duration-300">
                                 <ArrowUpRight className="w-4 h-4" />
                             </div>
                         </div>

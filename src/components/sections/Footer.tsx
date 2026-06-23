@@ -1,121 +1,170 @@
+import { Link, useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
+import {
+  ArrowUpRight,
+  Facebook,
+  Instagram,
+  Globe,
+  Mail,
+  MapPin,
+} from "lucide-react";
 
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { ArrowUpRight, Facebook, Instagram, Globe } from 'lucide-react'
-
+const CURRENT_YEAR = new Date().getFullYear();
 
 const Footer = () => {
-    const mainLinks = [
-        { name: 'Home', href: '#' },
-        { name: 'About Us', href: '#' },
-        { name: 'Service', href: '#' },
-        { name: 'Service Details', href: '#' },
-        { name: 'Blog', href: '#' },
-        { name: 'Blog Details', href: '#' },
-    ]
+  const [email, setEmail] = useState("");
+  const navigate = useNavigate();
 
-    const otherLinks = [
-        { name: 'Pricing', href: '#' },
-        { name: 'Contact Us', href: '#' },
-        { name: 'Blog', href: '#' },
-        { name: 'Blog Details', href: '#' },
-        { name: 'FAQ', href: '#' },
-        { name: 'Checkout', href: '#' },
-        { name: 'Privacy Policy', href: '#' },
-        { name: '404', href: '#' },
-    ]
+  const handleEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      localStorage.setItem("contact_email", email.trim());
+      navigate("/contact");
+    }
+  };
 
-    const templateLinks = [
-        { name: 'Style Guide', href: '#' },
-        { name: 'Licenses', href: '#' },
-        { name: 'Changelog', href: '#' },
-    ]
+  const pageLinks = [
+    { name: "Home", to: "/" },
+    { name: "About", to: "/about" },
+    { name: "Service", to: "/service" },
+    { name: "Products", to: "/products" },
+    { name: "Contact", to: "/contact" },
+  ];
 
-    return (
-        <footer className="bg-dark text-white py-[10vh]">
-            <div className="max-w-7xl mx-auto px-[30px]">
-                <div className="grid lg:grid-cols-12 gap-12 mb-20">
-                    {/* Left Column: Brand & Newsletter */}
-                    <div className="lg:col-span-4 flex flex-col justify-between h-full">
-                        <div>
-                            <div className="flex items-start gap-1 mb-8">
-                                <h2 className="text-4xl font-medium tracking-tight text-white">Farmeso</h2>
-                                <span className="text-[10px] uppercase leading-tight text-gray-400 mt-4">The Part of <br /> Innovation</span>
-                            </div>
+  const services = [
+    "AI Crop Monitoring",
+    "IoT Sensor Networks",
+    "Satellite Imagery",
+    "Precision Agriculture",
+    "Data Analytics",
+  ];
 
-                            <div className="flex gap-4 mb-12">
-                                {[Facebook, Instagram, Globe].map((Icon, i) => (
-                                    <div key={i} className="h-10 w-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-colors cursor-pointer group">
-                                        <Icon className="h-4 w-4 text-white group-hover:text-black transition-colors" />
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div>
-                            <h3 className="text-lg font-medium mb-4">Subscribe To The Newsletter</h3>
-                            <div className="relative mb-3">
-                                <Input
-                                    placeholder="Enter e-mail address"
-                                    className="bg-transparent border border-white/20 rounded-full py-6 pr-14 text-white placeholder:text-gray-500 focus-visible:ring-0 focus-visible:border-white w-full"
-                                />
-                                <Button size="icon" className="absolute right-1.5 top-1.5 h-9 w-9 rounded-full bg-white hover:bg-gray-200 text-black">
-                                    <ArrowUpRight className="h-4 w-4" />
-                                </Button>
-                            </div>
-                            <p className="text-xs text-gray-500">Your information is never disclosed to third parties.</p>
-                        </div>
-                    </div>
-
-                    {/* Right Columns: Links */}
-                    <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-8 lg:pl-12">
-                        {/* Main Page */}
-                        <div>
-                            <h3 className="font-medium text-lg mb-6 text-gray-400">Main Page</h3>
-                            <ul className="space-y-4">
-                                {mainLinks.map((link) => (
-                                    <li key={link.name}>
-                                        <a href={link.href} className="text-gray-300 hover:text-white transition-colors text-sm font-medium">
-                                            {link.name}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        {/* Other Page */}
-                        <div>
-                            <h3 className="font-medium text-lg mb-6 text-gray-400">Other Page</h3>
-                            <ul className="space-y-4">
-                                {otherLinks.map((link) => (
-                                    <li key={link.name}>
-                                        <a href={link.href} className="text-gray-300 hover:text-white transition-colors text-sm font-medium">
-                                            {link.name}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        {/* Template */}
-                        <div>
-                            <h3 className="font-medium text-lg mb-6 text-gray-400">Template</h3>
-                            <ul className="space-y-4">
-                                {templateLinks.map((link) => (
-                                    <li key={link.name}>
-                                        <a href={link.href} className="text-gray-300 hover:text-white transition-colors text-sm font-medium">
-                                            {link.name}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
+  return (
+    <footer className="bg-dark text-white">
+      <div className="max-w-7xl mx-auto px-[30px] pt-[10vh] pb-[5vh]">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 mb-16">
+          {/* Brand */}
+          <div className="lg:col-span-4">
+            <Link to="/" className="flex items-start gap-1 mb-5">
+              <h2 className="text-4xl font-medium tracking-tight text-white">
+                Farmeso
+              </h2>
+              <span className="text-[10px] uppercase leading-tight text-gray-400 mt-4">
+                The Part of <br /> Innovation
+              </span>
+            </Link>
+            <p className="text-gray-500 text-sm leading-relaxed mb-6 max-w-sm">
+              Empowering farmers worldwide with intelligent technology that
+              increases yield, reduces waste, and promotes environmental
+              stewardship.
+            </p>
+            <div className="flex gap-3">
+              {[Facebook, Instagram, Globe].map((Icon, i) => (
+                <div
+                  key={i}
+                  className="h-9 w-9 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors cursor-pointer group"
+                >
+                  <Icon className="h-3.5 w-3.5 text-white group-hover:text-black transition-colors" />
                 </div>
+              ))}
             </div>
-        </footer>
-    )
-}
+          </div>
 
-export default Footer
+          {/* Services */}
+          <div className="lg:col-span-3">
+            <h3 className="font-medium text-base mb-6 text-gray-400">
+              What We Offer
+            </h3>
+            <ul className="space-y-3">
+              {services.map((s) => (
+                <li key={s}>
+                  <span className="text-gray-300 text-sm font-medium">{s}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Pages */}
+          <div className="lg:col-span-2">
+            <h3 className="font-medium text-base mb-6 text-gray-400">Pages</h3>
+            <ul className="space-y-3">
+              {pageLinks.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    to={link.to}
+                    className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="lg:col-span-3">
+            <h3 className="font-medium text-base mb-6 text-gray-400">
+              Contact
+            </h3>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <Mail className="h-4 w-4 text-gray-500 mt-0.5 shrink-0" />
+                <span className="text-gray-300 text-sm font-medium">
+                  hello@farmeso.com
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin className="h-4 w-4 text-gray-500 mt-0.5 shrink-0" />
+                <span className="text-gray-300 text-sm font-medium">
+                  San Francisco, CA
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Newsletter + Legal + Copyright */}
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex-1 max-w-md">
+            <form onSubmit={handleEmailSubmit} className="relative w-full lg:w-1/2">
+              <Input
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="bg-transparent border border-white/10 rounded-full py-5 pr-14 text-sm text-white placeholder:text-gray-600 focus-visible:ring-0 focus-visible:border-white/30 w-full"
+              />
+              <Button
+                type="submit"
+                size="icon"
+                className="absolute right-1.5 top-1.5 h-8 w-8 rounded-full bg-white hover:bg-gray-200 text-black"
+              >
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Button>
+            </form>
+          </div>
+          <div className="flex items-center gap-6">
+            <a
+              href="#"
+              className="text-gray-600 hover:text-gray-400 transition-colors text-xs"
+            >
+              Privacy
+            </a>
+            <a
+              href="#"
+              className="text-gray-600 hover:text-gray-400 transition-colors text-xs"
+            >
+              Terms
+            </a>
+          </div>
+          <div className="text-gray-600 text-xs">
+            &copy; {CURRENT_YEAR} Farmeso. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

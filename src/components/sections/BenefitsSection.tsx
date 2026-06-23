@@ -104,7 +104,7 @@ const BenefitsSection = () => {
                         </CarouselContent>
                         <div className="flex justify-end items-center gap-4 mt-8 ">
                             <CarouselPrevious variant="outline" className="static translate-y-0 text-neutral-900 hover:bg-neutral-200 border-neutral-300 h-10 w-10 md:h-12 md:w-20 rounded-full cursor-pointer opacity-100" />
-                            <CarouselNext variant="outline" className="static translate-y-0 bg-brand-orange hover:bg-brand-orange/70 text-white h-10 w-10 md:h-12 md:w-20 rounded-full cursor-pointer opacity-100" />
+                            <CarouselNext variant="default" className="static translate-y-0 bg-neutral-900 hover:bg-neutral-800 text-white hover:text-brand-orange h-10 w-10 md:h-12 md:w-20 rounded-full cursor-pointer opacity-100" />
                         </div>
                     </Carousel>
                 </div>
