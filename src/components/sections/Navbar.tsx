@@ -83,18 +83,18 @@ const Navbar = () => {
           <NavigationMenuList>
             {navItems.map((item) => (
               <NavigationMenuItem key={item.name}>
-                <NavLink
-                  to={item.path}
-                  className={({ isActive }) =>
-                    `relative text-sm transition-colors px-4 py-1.5 font-medium rounded-full ${
-                      isActive
-                        ? "text-black/70 bg-black/5 font-semibold"
-                        : "text-neutral-500 hover:bg-black/5"
-                    }`
-                  }
-                >
-                  {item.name}
-                </NavLink>
+                  <NavLink
+                    to={item.path}
+                    className={({ isActive }) =>
+                      `relative text-sm transition-colors px-4 py-1.5 font-medium ${
+                        isActive
+                          ? "text-black/70 after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-3 after:h-0.5 after:rounded-full after:bg-neutral-700"
+                          : "text-neutral-500 hover:text-black/70"
+                      }`
+                    }
+                  >
+                    {item.name}
+                  </NavLink>
               </NavigationMenuItem>
             ))}
           </NavigationMenuList>
@@ -136,8 +136,11 @@ const Navbar = () => {
                 </NavLink>
               ))}
               <Link to="/contact" className="w-full max-w-xs" onClick={() => setIsOpen(false)}>
-                <Button className="w-full bg-black text-white rounded-full cursor-pointer">
-                  Contact us
+                <Button className="w-full bg-black text-white hover:bg-neutral-800 rounded-full h-12 mb-5 cursor-pointer">
+                  Contact us{" "}
+                  <div className="ml-2 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-medium">
+                    ↗
+                  </div>
                 </Button>
               </Link>
             </div>

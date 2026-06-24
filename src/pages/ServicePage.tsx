@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { ArrowUpRight, ArrowRight, Cpu, Droplets, Satellite, LineChart, Shield, Bot, Check } from 'lucide-react'
+import { ArrowUpRight, Cpu, Droplets, Satellite, LineChart, Shield, Bot, Check } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import { Link } from 'react-router-dom'
 import {
@@ -146,11 +146,7 @@ const ServicePage = () => {
                   <div className="absolute inset-0 p-8 flex flex-col justify-end">
                     <s.icon className="h-8 w-8 text-white mb-4" />
                     <h3 className="text-xl font-medium text-white leading-tight mb-3">{s.title}</h3>
-                    <p className="text-white/60 text-sm leading-relaxed mb-5">{s.desc}</p>
-                    <div className="flex items-center gap-2 text-sm text-white/50 font-medium group-hover:text-white transition-colors">
-                      Learn more
-                      <ArrowRight className="h-3 w-3" />
-                    </div>
+                    <p className="text-white/60 text-sm leading-relaxed">{s.desc}</p>
                   </div>
                 </div>
               </FadeIn>

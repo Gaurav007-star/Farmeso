@@ -175,3 +175,28 @@ All hero section pill badges (About Us, Our Services, Our Platform, Get in Touch
 
 ### Service Page Icons
 "What We Offer" section icons changed from brand-yellow to `text-white`.
+
+## Session Log — Jun 24 2026
+
+### About Mission & Vision — Desktop Height Fix
+Changed `aspect-[3/4]` to `aspect-[3/4] md:aspect-[4/3]` on both cards so they're shorter on desktop. Added `md:mb-10` to h3 and `md:mb-12` to p for more spacing between title and description on large screens.
+
+### Service "Learn More" Link Removed
+Removed the standalone "Learn more" text + ArrowRight icon from "What We Offer" service cards since it wasn't an actual link. Cleaned up unused `ArrowRight` import.
+
+### Products "Built for Scale" — Responsive Fix
+- Stats row: `flex items-center gap-10` → `flex flex-wrap items-center gap-x-8 gap-y-4 md:gap-10`, dividers `hidden sm:block` with `h-10 md:h-12`
+- Description text: `text-lg` → `text-base md:text-lg`
+- Tech cards grid: `grid-cols-2 gap-6` → `grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6`
+
+### Blog Section Card Height — Desktop Fix
+Card 1 (gold): `aspect-[2/1] sm:aspect-[3/4]` → added `md:aspect-auto` (content-driven height). Card 2 (image): `aspect-[4/5] sm:aspect-[3/4]` → added `md:aspect-auto md:h-full` (stretches to grid row).
+
+### Navbar Active Link Dot
+Replaced `bg-black/5 font-semibold` on active state with `after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:rounded-full after:bg-neutral-900`. Inactive hover changed from `hover:bg-black/5` to `hover:text-black/70`.
+
+### Navbar Mobile Contact Button
+Updated mobile "Contact us" button to match desktop: added `hover:bg-neutral-800` hover effect and `↗` arrow in white circle.
+
+### Favicon
+Changed from `/vite.svg` to `/favicon.png` in `index.html`.

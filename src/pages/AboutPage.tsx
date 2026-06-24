@@ -74,7 +74,7 @@ const AboutPage = () => {
           <div className="grid md:grid-cols-2 gap-8">
             {/* Mission — Editorial Card */}
             <FadeIn direction="left">
-              <div className="group cursor-pointer relative rounded-[2rem] overflow-hidden bg-brand-gold aspect-[3/4] px-8 sm:px-10 py-6 sm:py-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div className="group cursor-pointer relative rounded-[2rem] overflow-hidden bg-brand-gold aspect-[3/4] md:aspect-[4/3] px-8 sm:px-10 py-6 sm:py-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div className="flex justify-start">
                   <Badge variant="outline" className="rounded-full border-neutral-900 text-neutral-900 px-4 py-1 text-sm font-normal hover:bg-neutral-900 hover:text-[rgb(var(--color-brand-gold))] transition-colors">
                     <Target className="h-3 w-3 mr-1.5 inline" />
@@ -82,11 +82,11 @@ const AboutPage = () => {
                   </Badge>
                 </div>
                 <div>
-                  <h3 className="text-2xl md:text-3xl font-medium text-neutral-900 leading-tight mb-6 tracking-tight">
+                  <h3 className="text-2xl md:text-3xl font-medium text-neutral-900 leading-tight mb-6 md:mb-10 tracking-tight">
                     Empowering Farmers <br />
                     Worldwide
                   </h3>
-                  <p className="text-neutral-700 text-sm leading-relaxed mb-8">
+                  <p className="text-neutral-700 text-sm leading-relaxed mb-8 md:mb-12">
                     To empower farmers worldwide with accessible, intelligent technology that increases yield, reduces waste, and promotes environmental stewardship — creating a food system that feeds the world sustainably.
                   </p>
                   <div className="flex items-center gap-4 border-t border-neutral-900/20 pt-6">
@@ -99,7 +99,7 @@ const AboutPage = () => {
 
             {/* Vision — Image Card */}
             <FadeIn direction="right">
-              <div className="group cursor-pointer relative rounded-[2rem] overflow-hidden aspect-[3/4] transition-transform duration-300 hover:-translate-y-1">
+              <div className="group cursor-pointer relative rounded-[2rem] overflow-hidden aspect-[3/4] md:aspect-[4/3] transition-transform duration-300 hover:-translate-y-1">
                 <img
                   src="https://images.unsplash.com/photo-1558906307-1a1c52b5ac8a?q=80&w=800&auto=format&fit=crop"
                   alt="Vision"
@@ -114,11 +114,11 @@ const AboutPage = () => {
                     </Badge>
                   </div>
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-medium text-white leading-tight mb-6 tracking-tight">
+                    <h3 className="text-2xl md:text-3xl font-medium text-white leading-tight mb-6 md:mb-10 tracking-tight">
                       A World Where Every <br />
                       Farm Thrives
                     </h3>
-                    <p className="text-white/80 text-sm leading-relaxed mb-8">
+                    <p className="text-white/80 text-sm leading-relaxed mb-8 md:mb-12">
                       A world where every farm, regardless of size or location, has the tools and data needed to make informed decisions — transforming agriculture into a precision-driven, regenerative force for global good.
                     </p>
                     <div className="flex items-center gap-4 border-t border-white/30 pt-6">

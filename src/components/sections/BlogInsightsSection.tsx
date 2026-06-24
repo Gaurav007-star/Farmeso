@@ -24,7 +24,7 @@ const BlogInsightsSection = () => {
                 {/* Blog Cards Grid */}
                 <div className="grid md:grid-cols-2 gap-4 sm:gap-8 mb-16">
                     {/* Card 1: Solid Background (Editorial) */}
-                    <div className="group cursor-pointer relative rounded-[2rem] overflow-hidden bg-brand-gold aspect-[4/5] sm:aspect-[3/4] p-6 sm:p-10 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                    <div className="group cursor-pointer relative rounded-[2rem] overflow-hidden bg-brand-gold aspect-[4/5] sm:aspect-[4/3] p-6 sm:p-10 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                         <div className="flex justify-start">
                             <Badge variant="outline" className="rounded-full border-neutral-900 text-neutral-900 px-4 py-1 text-sm font-normal hover:bg-neutral-900 hover:text-[rgb(var(--color-brand-gold))] transition-colors">
                                 Agriculture
@@ -43,7 +43,7 @@ const BlogInsightsSection = () => {
                     </div>
 
                     {/* Card 2: Image Background */}
-                    <div className="group cursor-pointer relative rounded-[2rem] overflow-hidden aspect-[4/5] sm:aspect-[3/4] transition-transform duration-300 hover:-translate-y-1">
+                    <div className="group cursor-pointer relative rounded-[2rem] overflow-hidden aspect-[4/5] sm:aspect-[4/3] transition-transform duration-300 hover:-translate-y-1">
                         <img
                             src="https://images.unsplash.com/photo-1563201515-adbe35c669c5?q=80&w=1174&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                             alt="Farming Technology"

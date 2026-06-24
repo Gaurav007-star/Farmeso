@@ -241,20 +241,20 @@ const ProductsPage = () => {
                 Enterprise-Grade <br />
                 Technology Stack
               </h2>
-              <p className="text-neutral-400 text-lg leading-relaxed font-medium mb-12">
+              <p className="text-neutral-400 text-base md:text-lg leading-relaxed font-medium mb-12">
                 Our platform processes over 10 million data points daily across 5,000+ farms — with 99.9% uptime and bank-level security.
               </p>
-              <div className="flex items-center gap-10">
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:gap-10">
                 <div>
                   <div className="text-3xl font-medium text-white tracking-tight">99.9%</div>
                   <div className="text-xs text-neutral-500 mt-2">Uptime SLA</div>
                 </div>
-                <div className="w-px h-12 bg-white/10" />
+                <div className="w-px h-10 md:h-12 bg-white/10 hidden sm:block" />
                 <div>
                   <div className="text-3xl font-medium text-white tracking-tight">10M+</div>
                   <div className="text-xs text-neutral-500 mt-2">Data Points / Day</div>
                 </div>
-                <div className="w-px h-12 bg-white/10" />
+                <div className="w-px h-10 md:h-12 bg-white/10 hidden sm:block" />
                 <div>
                   <div className="text-3xl font-medium text-white tracking-tight">5K+</div>
                   <div className="text-xs text-neutral-500 mt-2">Farms</div>
@@ -262,7 +262,7 @@ const ProductsPage = () => {
               </div>
             </div>
             <div className="lg:col-span-3">
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                 {[
                   { icon: Cloud, title: "AWS Infrastructure", desc: "Scalable cloud architecture with auto-scaling and multi-region deployment for global low-latency access." },
                   { icon: Brain, title: "TensorFlow AI", desc: "Production-grade machine learning pipeline powering real-time crop analysis and predictive modeling." },
