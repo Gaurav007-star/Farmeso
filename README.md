@@ -28,7 +28,7 @@ A modern, conversion-focused landing page designed for an AgriTech brand, showca
 Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone [<your-repository-url>](https://github.com/Gaurav007-star/Farmeso.git)
 ```
 
 Navigate to the project directory:
